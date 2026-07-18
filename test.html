@@ -1,112 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI for Maximal Gain :: Strategic Intelligence Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
 
+:root{
+  --bg-void:#0F1109;
+  --bg-panel:#171A10;
+  --bg-panel-2:#1D2114;
+  --olive:#3F4A2B;
+  --olive-line:#4B5730;
+  --brass:#C2A257;
+  --brass-bright:#E7C978;
+  --paper:#EDE7D6;
+  --paper-dim:#B9B2A0;
+  --redacted:#7E2A25;
+  --grid:rgba(194,162,87,0.10);
+  --font-display:'Oswald', sans-serif;
+  --font-body:'IBM Plex Serif', serif;
+  --font-mono:'IBM Plex Mono', monospace;
+}
 
+*{margin:0;padding:0;box-sizing:border-box;}
 
-AI FOR MAXIMAL GAIN / STRATEGIC INTELLIGENCE BRIEF
-SECTOR 01
+html,body{
+  height:100%;
+  background:var(--bg-void);
+  color:var(--paper);
+  font-family:var(--font-body);
+  overflow:hidden;
+}
 
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
 
-STRATEGIC INTELLIGENCE DIRECTORATE
-AI FOR MAXIMAL GAIN
-A working brief on putting artificial intelligence into daily practice, for officers who read the world for a living.
-PREPARED FOR
-SENIOR OFFICERS, STRATEGIC INTELLIGENCE & GEOPOLITICAL AFFAIRS
-CLASSIFICATION
-UNCLASSIFIED / TRAINING USE
-DURATION
-45 MINUTES
-LIVE DEMO HERE
-DEMONSTRATION 01
-WATCH THE CLOCK
-INPUT
-41 PAGES
+/* ---------- background texture layers ---------- */
 
+.grain{
+  position:fixed; inset:0; pointer-events:none; z-index:5; opacity:0.05; mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
+.contour-field{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    repeating-radial-gradient(ellipse at 18% 24%, transparent 0, transparent 38px, var(--grid) 39px, var(--grid) 40px),
+    repeating-radial-gradient(ellipse at 82% 78%, transparent 0, transparent 54px, var(--grid) 55px, var(--grid) 56px);
+  opacity:0.8;
+}
 
+.grid-overlay{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:64px 64px;
+  opacity:0.5;
+}
 
+/* ---------- deck / slide mechanics ---------- */
 
+.deck{
+  position:relative; height:100vh; width:100vw; z-index:1;
+}
 
+.slide{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:0 9vw;
+  opacity:0; visibility:hidden;
+  transform:translateY(24px);
+  transition:opacity 0.65s ease, transform 0.65s ease, visibility 0.65s;
+}
 
+.slide.active{
+  opacity:1; visibility:visible; transform:translateY(0);
+}
 
+/* ---------- chrome: stamp header / footer ---------- */
 
+.chrome-top{
+  position:fixed; top:0; left:0; right:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:26px 9vw 0 9vw;
+  font-family:var(--font-mono);
+  font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--paper-dim);
+  pointer-events:none;
+}
 
+.chrome-top .stamp{
+  border:1px solid var(--redacted);
+  color:#D98A83;
+  padding:4px 10px;
+  transform:rotate(-1.2deg);
+  background:rgba(126,42,37,0.08);
+}
 
-→
-OUTPUT
-00.0S
- 
-Eleven seconds, start to brief. Ask your analyst how long the first read normally takes.
-HOW TO THINK ABOUT IT
-It does not replace your analyst. It makes every analyst work like three.
-The tool does the first pass: reading, compressing, translating, structuring. The judgment, the weighing of source and intent, stays exactly where it has always been. With you.
-CAPABILITY 01 / 06
+.chrome-top .coord{color:var(--brass);}
 
-COMPRESS THE READ
-A lengthy report, resolution or foreign statement, turned into a brief you can act on in under a minute.
-BEFORE
-Duty officer reads a 40 page think tank report over lunch, flags three pages worth noting.
-AFTER
-Same report, one page brief with sources marked, ready in the time it takes to pour tea.
-CAPABILITY 02 / 06
+.chrome-bottom{
+  position:fixed; bottom:0; left:0; right:0; z-index:10;
+  padding:0 9vw 24px 9vw;
+}
 
-DRAFT IN SECONDS
-Rough points in, a polished note or letter out, in the tone and format you already use.
-BEFORE
-Twenty minutes spent wording a routine note correctly before it goes up the chain.
-AFTER
-Bullet points typed in, a formatted first draft out, edited and signed in two minutes.
-CAPABILITY 03 / 06
+.progress-track{
+  height:1px; width:100%; background:var(--olive-line); position:relative; margin-bottom:14px;
+}
+.progress-fill{
+  position:absolute; left:0; top:0; height:1px; background:var(--brass-bright);
+  transition:width 0.5s ease;
+}
 
-CROSS THE LANGUAGE WALL
-A foreign language statement, translated and explained in context, not just word for word.
-BEFORE
-Wait for the language cell to translate and annotate a foreign ministry statement.
-AFTER
-Translation and plain language explanation of intent, available while the cell is still queued.
-CAPABILITY 04 / 06
+.chrome-bottom-row{
+  display:flex; justify-content:space-between; align-items:center;
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--paper-dim);
+}
 
-STRESS TEST THE ASSESSMENT
-Ask it to argue the opposite case, or list every plausible explanation you have not considered.
-BEFORE
-One analyst's read of an ambiguous signal becomes the working assessment by default.
-AFTER
-Four competing explanations on the table before anyone commits to one, in minutes not days.
-CAPABILITY 05 / 06
+.dots{display:flex; gap:9px;}
+.dot{
+  width:7px; height:7px; border:1px solid var(--olive-line); background:transparent; cursor:pointer;
+  transition:background 0.3s, border-color 0.3s, transform 0.3s;
+}
+.dot.active{background:var(--brass-bright); border-color:var(--brass-bright); transform:scale(1.25);}
 
-ORDER THE CHAOS
-Scattered field notes, chat logs or scraps of open source chatter, turned into a clean timeline or table.
-BEFORE
-A week of loose notes and clippings sits unsorted until someone finds time to compile them.
-AFTER
-Same material, sorted into a dated timeline with source tags, ready before the evening brief.
-CAPABILITY 06 / 06
+.hint{opacity:0.65;}
 
-BREAK DOWN THE COMPLEX
-A dense strategic question, answered as clear numbered points instead of one heavy paragraph.
-BEFORE
-A dense question on regional alliance shifts gets a dense, hard to brief answer in return.
-AFTER
-Same question, five numbered points, each one briefable on its own to a senior officer.
-YOUR TURN
-PICK UP YOUR PHONE
-TRY 01
-"Summarise this in four lines a senior officer can read in ten seconds."
-TRY 02
-"Turn these rough points into a formal note for signature."
-TRY 03
-"Give me three alternative explanations for this, not just the obvious one."
-TRY 04
-"Translate this and tell me what it actually signals in plain terms."
-BEFORE YOU BEGIN
-TWO RULES. NO EXCEPTIONS.
-RULE 01
-NOTHING CLASSIFIED GOES IN
-No classified or sensitive material ever enters a commercial AI tool. Not a summary of it, not a paraphrase of it. Ever.
-RULE 02
-IT DRAFTS. YOU DECIDE.
-Every output is a first draft, not a finding. Verify facts before anything reaches a report, a brief or a decision.
-NEXT ACTION
-OPEN IT TODAY
-Take the next report on your desk and ask for a two line summary. That is the whole first step. Everything else in this brief follows from doing that once.
-END OF BRIEF  /  STRATEGIC INTELLIGENCE DIRECTORATE  /  UNCLASSIFIED
+/* ---------- typography helpers ---------- */
 
-USE ← → OR CLICK TO NAVIGATE
+.eyebrow{
+  font-family:var(--font-mono); font-size:12px; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--brass); margin-bottom:22px; display:flex; align-items:center; gap:12px;
+}
+.eyebrow::before{content:""; width:26px; height:1px; background:var(--brass);}
+
+h1.headline{
+  font-family:var(--font-display); font-weight:600; text-transform:uppercase;
+  font-size:clamp(2.6rem, 6vw, 5.4rem); line-height:0.98; letter-spacing:0.01em;
+  color:var(--paper); max-width:15ch;
+}
+
+h2.sub{
+  font-family:var(--font-body); font-style:italic; font-weight:400;
+  font-size:clamp(1.05rem, 1.6vw, 1.4rem); color:var(--paper-dim);
+  margin-top:22px; max-width:46ch; line-height:1.5;
+}
+
+.demo-tag{
+  position:absolute; top:-14px; right:0;
+  font-family:var(--font-mono); font-size:11px; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--redacted); border:1px dashed var(--redacted); padding:5px 10px;
+}
+
+/* ---------- SLIDE 01 :: COVER ---------- */
+
+#s1 .cover-wrap{position:relative;}
+
+.radar{
+  position:absolute; right:-6vw; top:50%; transform:translateY(-50%);
+  width:46vw; height:46vw; max-width:640px; max-height:640px;
+  border-radius:50%;
+  border:1px solid var(--olive-line);
+  opacity:0.55;
+}
+.radar::before, .radar::after{
+  content:""; position:absolute; inset:14%; border-radius:50%; border:1px solid var(--olive-line);
+}
+.radar .ring3{position:absolute; inset:28%; border-radius:50%; border:1px solid var(--olive-line);}
+.radar-sweep{
+  position:absolute; inset:0; border-radius:50%; overflow:hidden;
+}
+.radar-sweep::before{
+  content:""; position:absolute; inset:0;
+  background:conic-gradient(from 0deg, rgba(231,201,120,0.32), transparent 26%);
+  animation:sweep 6s linear infinite;
+}
+@keyframes sweep{ to{ transform:rotate(360deg);} }
+
+.cover-meta{
+  margin-top:52px; display:flex; gap:56px;
+  font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-dim);
+}
+.cover-meta div span{display:block; color:var(--brass-bright); font-size:12px; margin-bottom:5px; letter-spacing:0.14em;}
+
+/* ---------- SLIDE 02 :: DEMO ---------- */
+
+.demo-grid{
+  position:relative;
+  display:grid; grid-template-columns:1fr 34px 1fr; gap:0; align-items:stretch;
+  margin-top:44px; max-width:1080px;
+}
+.panel{
+  border:1px solid var(--olive-line); background:var(--bg-panel); padding:26px 28px; min-height:280px;
+  position:relative;
+}
+.panel-label{
+  font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase; color:var(--paper-dim);
+  margin-bottom:16px; display:flex; justify-content:space-between;
+}
+.panel.output .panel-label{color:var(--brass);}
+
+.dense-lines{display:flex; flex-direction:column; gap:9px; opacity:0.7;}
+.dense-lines .ln{height:6px; background:var(--olive-line); border-radius:1px;}
+.dense-lines .ln.short{width:62%;}
+.dense-lines .ln.mid{width:84%;}
+
+.arrow-col{display:flex; align-items:center; justify-content:center; color:var(--brass); font-size:20px;}
+
+.typed-output{
+  font-family:var(--font-mono); font-size:14.5px; line-height:1.85; color:var(--paper);
+  min-height:120px;
+}
+.typed-output .cursor{display:inline-block; width:8px; background:var(--brass-bright); animation:blink 1s step-end infinite;}
+@keyframes blink{ 50%{opacity:0;} }
+
+.caption-line{
+  margin-top:26px; font-family:var(--font-mono); font-size:12.5px; letter-spacing:0.04em; color:var(--paper-dim);
+  max-width:640px;
+}
+.caption-line b{color:var(--brass-bright); font-weight:500;}
+
+/* ---------- SLIDE 03 :: FRAME ---------- */
+
+.frame-quote{
+  font-family:var(--font-display); font-weight:500; text-transform:none;
+  font-size:clamp(1.8rem, 3.6vw, 3.1rem); line-height:1.22; max-width:19ch; color:var(--paper);
+  position:relative; padding-left:34px; border-left:2px solid var(--brass);
+}
+.frame-note{margin-top:28px; margin-left:36px; max-width:44ch; color:var(--paper-dim); font-size:1.02rem;}
+
+/* ---------- CAPABILITY SLIDES ---------- */
+
+.cap-top{display:flex; align-items:baseline; gap:20px;}
+.cap-index{font-family:var(--font-mono); font-size:14px; color:var(--brass); letter-spacing:0.1em;}
+
+.cap-body{
+  margin-top:40px; display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center; max-width:1180px;
+}
+
+.cap-icon{
+  width:76px; height:76px; margin-bottom:26px;
+  border:1px solid var(--olive-line); display:flex; align-items:center; justify-content:center;
+}
+.cap-icon svg{width:36px; height:36px; stroke:var(--brass-bright); fill:none; stroke-width:1.4;}
+
+.cap-desc{color:var(--paper-dim); font-size:1.08rem; max-width:38ch; line-height:1.65; margin-top:14px;}
+
+.ba-card{
+  border:1px solid var(--olive-line); background:var(--bg-panel-2); padding:24px 26px;
+}
+.ba-row{display:flex; gap:16px; align-items:flex-start; padding:12px 0; font-family:var(--font-mono); font-size:13px; line-height:1.55;}
+.ba-row + .ba-row{border-top:1px solid var(--olive-line);}
+.ba-tag{color:var(--paper-dim); min-width:64px; letter-spacing:0.1em; padding-top:1px;}
+.ba-row.before .ba-tag{color:#B58A62;}
+.ba-row.after .ba-tag{color:var(--brass-bright);}
+.ba-text{color:var(--paper);}
+
+/* ---------- SLIDE :: HANDS ON ---------- */
+
+.cards-row{
+  margin-top:44px; display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; max-width:1180px;
+}
+.pcard{
+  border:1px solid var(--olive-line); background:var(--bg-panel);
+  padding:22px 20px; position:relative; min-height:190px; display:flex; flex-direction:column; justify-content:space-between;
+  transition:transform 0.3s ease, border-color 0.3s ease;
+}
+.pcard:hover{transform:translateY(-6px); border-color:var(--brass);}
+.pcard .tab{
+  position:absolute; top:-11px; left:18px; background:var(--bg-void); padding:0 8px;
+  font-family:var(--font-mono); font-size:10px; letter-spacing:0.14em; color:var(--brass); text-transform:uppercase;
+}
+.pcard p{font-family:var(--font-mono); font-size:13px; line-height:1.6; color:var(--paper);}
+
+/* ---------- SLIDE :: RULES ---------- */
+
+.rules-wrap{margin-top:42px; display:flex; flex-direction:column; gap:22px; max-width:900px;}
+.rule{
+  border:1px solid var(--redacted); background:rgba(126,42,37,0.07);
+  padding:26px 30px; display:flex; gap:26px; align-items:flex-start;
+}
+.rule .rn{font-family:var(--font-mono); font-size:13px; color:#D98A83; letter-spacing:0.12em; padding-top:4px;}
+.rule .rt{font-family:var(--font-display); font-size:1.5rem; text-transform:uppercase; letter-spacing:0.01em; color:var(--paper);}
+.rule .rd{margin-top:8px; color:var(--paper-dim); font-size:0.98rem; max-width:56ch;}
+
+/* ---------- SLIDE :: CLOSE ---------- */
+
+.close-line{
+  margin-top:26px; max-width:46ch; color:var(--paper-dim); font-size:1.15rem; line-height:1.65;
+}
+.sign{
+  margin-top:56px; font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.16em; text-transform:uppercase;
+  color:var(--paper-dim); border-top:1px solid var(--olive-line); padding-top:18px; max-width:420px;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width:900px){
+  .cap-body{grid-template-columns:1fr; gap:26px;}
+  .cards-row{grid-template-columns:1fr 1fr;}
+  .demo-grid{grid-template-columns:1fr; gap:18px;}
+  .arrow-col{transform:rotate(90deg); padding:6px 0;}
+  .cover-meta{flex-wrap:wrap; gap:26px;}
+  .radar{opacity:0.25;}
+}
+@media (max-width:560px){
+  .cards-row{grid-template-columns:1fr;}
+  .slide{padding:0 6vw;}
+  .chrome-top, .chrome-bottom{padding-left:6vw; padding-right:6vw;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="contour-field"></div>
+<div class="grid-overlay"></div>
+<div class="grain"></div>
+
+<div class="chrome-top">
+  <div>AI FOR MAXIMAL GAIN <span style="opacity:0.5">/ STRATEGIC INTELLIGENCE BRIEF</span></div>
+  <div class="coord" id="coordLabel">SECTOR 01</div>
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1 : COVER -->
+  <section class="slide active" id="s1">
+    <div class="cover-wrap">
+      <div class="radar"><div class="ring3"></div><div class="radar-sweep"></div></div>
+      <div class="eyebrow">Strategic Intelligence Directorate</div>
+      <h1 class="headline">AI for<br>Maximal Gain</h1>
+      <h2 class="sub">A working brief on putting artificial intelligence into daily practice, for officers who read the world for a living.</h2>
+      <div class="cover-meta">
+        <div><span>Prepared for</span>Senior Officers, Strategic Intelligence &amp; Geopolitical Affairs</div>
+        <div><span>Classification</span>Unclassified / Training Use</div>
+        <div><span>Duration</span>45 Minutes</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 : LIVE DEMO -->
+  <section class="slide" id="s2">
+    <div style="position:relative;">
+      <div class="demo-tag">Live demo here</div>
+      <div class="eyebrow">Demonstration 01</div>
+      <h1 class="headline" style="font-size:clamp(2rem,4.4vw,3.4rem)">Watch the clock</h1>
+      <div class="demo-grid">
+        <div class="panel input">
+          <div class="panel-label"><span>Input</span><span>41 pages</span></div>
+          <div class="dense-lines">
+            <div class="ln"></div><div class="ln mid"></div><div class="ln"></div><div class="ln short"></div>
+            <div class="ln mid"></div><div class="ln"></div><div class="ln"></div><div class="ln short"></div>
+            <div class="ln mid"></div><div class="ln"></div><div class="ln short"></div>
+          </div>
+        </div>
+        <div class="arrow-col">&#8594;</div>
+        <div class="panel output">
+          <div class="panel-label"><span>Output</span><span id="timerLabel">00.0s</span></div>
+          <div class="typed-output" id="typedOutput"><span class="cursor">&nbsp;</span></div>
+        </div>
+      </div>
+      <div class="caption-line">Eleven seconds, start to brief. <b>Ask your analyst how long the first read normally takes.</b></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 : FRAME -->
+  <section class="slide" id="s3">
+    <div class="eyebrow">How to Think About It</div>
+    <div class="frame-quote">It does not replace your analyst. It makes every analyst work like three.</div>
+    <div class="frame-note">The tool does the first pass: reading, compressing, translating, structuring. The judgment, the weighing of source and intent, stays exactly where it has always been. With you.</div>
+  </section>
+
+  <!-- SLIDE 4 : CAP 1 -->
+  <section class="slide" id="s4">
+    <div class="cap-top"><span class="cap-index">CAPABILITY 01 / 06</span></div>
+    <div class="cap-body">
+      <div>
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div>
+        <h1 class="headline" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Compress the read</h1>
+        <div class="cap-desc">A lengthy report, resolution or foreign statement, turned into a brief you can act on in under a minute.</div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-row before"><div class="ba-tag">BEFORE</div><div class="ba-text">Duty officer reads a 40 page think tank report over lunch, flags three pages worth noting.</div></div>
+        <div class="ba-row after"><div class="ba-tag">AFTER</div><div class="ba-text">Same report, one page brief with sources marked, ready in the time it takes to pour tea.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 : CAP 2 -->
+  <section class="slide" id="s5">
+    <div class="cap-top"><span class="cap-index">CAPABILITY 02 / 06</span></div>
+    <div class="cap-body">
+      <div>
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 16l9-9 3 3-9 9H7v-3z"/></svg></div>
+        <h1 class="headline" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Draft in seconds</h1>
+        <div class="cap-desc">Rough points in, a polished note or letter out, in the tone and format you already use.</div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-row before"><div class="ba-tag">BEFORE</div><div class="ba-text">Twenty minutes spent wording a routine note correctly before it goes up the chain.</div></div>
+        <div class="ba-row after"><div class="ba-tag">AFTER</div><div class="ba-text">Bullet points typed in, a formatted first draft out, edited and signed in two minutes.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 : CAP 3 -->
+  <section class="slide" id="s6">
+    <div class="cap-top"><span class="cap-index">CAPABILITY 03 / 06</span></div>
+    <div class="cap-body">
+      <div>
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M3 5h11M8 3v2M4 9c1 3 4 5 8 5M14 21l5-11 5 11M15.5 17.5h7"/></svg></div>
+        <h1 class="headline" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Cross the language wall</h1>
+        <div class="cap-desc">A foreign language statement, translated and explained in context, not just word for word.</div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-row before"><div class="ba-tag">BEFORE</div><div class="ba-text">Wait for the language cell to translate and annotate a foreign ministry statement.</div></div>
+        <div class="ba-row after"><div class="ba-tag">AFTER</div><div class="ba-text">Translation and plain language explanation of intent, available while the cell is still queued.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 : CAP 4 -->
+  <section class="slide" id="s7">
+    <div class="cap-top"><span class="cap-index">CAPABILITY 04 / 06</span></div>
+    <div class="cap-body">
+      <div>
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M18 18l-3-3M18 6l-3 3M6 18l3-3"/></svg></div>
+        <h1 class="headline" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Stress test the assessment</h1>
+        <div class="cap-desc">Ask it to argue the opposite case, or list every plausible explanation you have not considered.</div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-row before"><div class="ba-tag">BEFORE</div><div class="ba-text">One analyst's read of an ambiguous signal becomes the working assessment by default.</div></div>
+        <div class="ba-row after"><div class="ba-tag">AFTER</div><div class="ba-text">Four competing explanations on the table before anyone commits to one, in minutes not days.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 : CAP 5 -->
+  <section class="slide" id="s8">
+    <div class="cap-top"><span class="cap-index">CAPABILITY 05 / 06</span></div>
+    <div class="cap-body">
+      <div>
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zM4 10h10v4H4zM4 16h16v4H4z"/></svg></div>
+        <h1 class="headline" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Order the chaos</h1>
+        <div class="cap-desc">Scattered field notes, chat logs or scraps of open source chatter, turned into a clean timeline or table.</div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-row before"><div class="ba-tag">BEFORE</div><div class="ba-text">A week of loose notes and clippings sits unsorted until someone finds time to compile them.</div></div>
+        <div class="ba-row after"><div class="ba-tag">AFTER</div><div class="ba-text">Same material, sorted into a dated timeline with source tags, ready before the evening brief.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 : CAP 6 -->
+  <section class="slide" id="s9">
+    <div class="cap-top"><span class="cap-index">CAPABILITY 06 / 06</span></div>
+    <div class="cap-body">
+      <div>
+        <div class="cap-icon"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+        <h1 class="headline" style="font-size:clamp(1.9rem,3.6vw,2.8rem)">Break down the complex</h1>
+        <div class="cap-desc">A dense strategic question, answered as clear numbered points instead of one heavy paragraph.</div>
+      </div>
+      <div class="ba-card">
+        <div class="ba-row before"><div class="ba-tag">BEFORE</div><div class="ba-text">A dense question on regional alliance shifts gets a dense, hard to brief answer in return.</div></div>
+        <div class="ba-row after"><div class="ba-tag">AFTER</div><div class="ba-text">Same question, five numbered points, each one briefable on its own to a senior officer.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10 : HANDS ON -->
+  <section class="slide" id="s10">
+    <div class="eyebrow">Your Turn</div>
+    <h1 class="headline" style="font-size:clamp(2rem,4.4vw,3.4rem)">Pick up your phone</h1>
+    <div class="cards-row">
+      <div class="pcard"><div class="tab">Try 01</div><p>"Summarise this in four lines a senior officer can read in ten seconds."</p></div>
+      <div class="pcard"><div class="tab">Try 02</div><p>"Turn these rough points into a formal note for signature."</p></div>
+      <div class="pcard"><div class="tab">Try 03</div><p>"Give me three alternative explanations for this, not just the obvious one."</p></div>
+      <div class="pcard"><div class="tab">Try 04</div><p>"Translate this and tell me what it actually signals in plain terms."</p></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11 : RULES -->
+  <section class="slide" id="s11">
+    <div class="eyebrow">Before You Begin</div>
+    <h1 class="headline" style="font-size:clamp(2rem,4.4vw,3.2rem)">Two rules. No exceptions.</h1>
+    <div class="rules-wrap">
+      <div class="rule"><div class="rn">RULE 01</div><div><div class="rt">Nothing classified goes in</div><div class="rd">No classified or sensitive material ever enters a commercial AI tool. Not a summary of it, not a paraphrase of it. Ever.</div></div></div>
+      <div class="rule"><div class="rn">RULE 02</div><div><div class="rt">It drafts. You decide.</div><div class="rd">Every output is a first draft, not a finding. Verify facts before anything reaches a report, a brief or a decision.</div></div></div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12 : CLOSE -->
+  <section class="slide" id="s12">
+    <div class="eyebrow">Next Action</div>
+    <h1 class="headline">Open it today</h1>
+    <div class="close-line">Take the next report on your desk and ask for a two line summary. That is the whole first step. Everything else in this brief follows from doing that once.</div>
+    <div class="sign">End of Brief &nbsp;/&nbsp; Strategic Intelligence Directorate &nbsp;/&nbsp; Unclassified</div>
+  </section>
+
+</div>
+
+<div class="chrome-bottom">
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:8.33%"></div></div>
+  <div class="chrome-bottom-row">
+    <div class="dots" id="dots"></div>
+    <div class="hint">Use &#8592; &#8594; or click to navigate</div>
+  </div>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const total = slides.length;
+let idx = 0;
+
+const dotsWrap = document.getElementById('dots');
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsWrap.appendChild(d);
+});
+const dotEls = Array.from(dotsWrap.children);
+const progressFill = document.getElementById('progressFill');
+const coordLabel = document.getElementById('coordLabel');
+
+function goTo(i){
+  if(i < 0 || i >= total || i === idx) return;
+  slides[idx].classList.remove('active');
+  idx = i;
+  slides[idx].classList.add('active');
+  dotEls.forEach((d, k) => d.classList.toggle('active', k === idx));
+  progressFill.style.width = ((idx + 1) / total * 100) + '%';
+  coordLabel.textContent = 'SECTOR ' + String(idx + 1).padStart(2, '0');
+  if(idx === 1) runDemo();
+}
+
+document.addEventListener('keydown', (e) => {
+  if(e.key === 'ArrowRight' || e.key === ' ') goTo(idx + 1);
+  if(e.key === 'ArrowLeft') goTo(idx - 1);
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  if(touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(dx > 60) goTo(idx - 1);
+  if(dx < -60) goTo(idx + 1);
+  touchX = null;
+});
+
+document.getElementById('deck').addEventListener('click', (e) => {
+  if(e.target.closest('.pcard') || e.target.closest('.dot')) return;
+  const rect = document.body.getBoundingClientRect();
+  const x = e.clientX;
+  if(x > rect.width * 0.6) goTo(idx + 1);
+  else if(x < rect.width * 0.4) goTo(idx - 1);
+});
+
+/* demo typing sequence on slide 2 */
+let demoRan = false;
+function runDemo(){
+  if(demoRan) return;
+  demoRan = true;
+  const out = document.getElementById('typedOutput');
+  const timer = document.getElementById('timerLabel');
+  const lines = [
+    "1. Resolution reaffirms prior sanctions framework, no new measures added.",
+    "2. Two abstentions signal quiet dissent inside the coalition.",
+    "3. Enforcement language softened versus draft circulated last week.",
+    "4. Watch for follow up statement from sponsor state within 48 hours."
+  ];
+  let t = 0;
+  const timerInt = setInterval(() => { t += 0.1; timer.textContent = t.toFixed(1) + 's'; }, 100);
+  let full = "";
+  let li = 0;
+  function typeLine(){
+    if(li >= lines.length){ clearInterval(timerInt); return; }
+    let ci = 0;
+    const line = lines[li];
+    const iv = setInterval(() => {
+      ci++;
+      out.innerHTML = full + line.slice(0, ci) + '<span class="cursor">&nbsp;</span>';
+      if(ci >= line.length){
+        clearInterval(iv);
+        full += line + "<br>";
+        li++;
+        setTimeout(typeLine, 160);
+      }
+    }, 14);
+  }
+  setTimeout(typeLine, 500);
+}
+</script>
+
+</body>
+</html>
